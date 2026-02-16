@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics: Specific Latent Heat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .heating-curve-svg {
+            width: 100%;
+            height: auto;
+            max-width: 600px;
+        }
+        .point-label {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .point-label:hover {
+            fill: #ef4444;
+            filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5));
+        }
+        .answer-box {
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .correct {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5;
+        }
+        .incorrect {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header / Starter Section -->
+    <header class="hero-gradient text-white rounded-2xl p-8 mb-8 relative overflow-hidden">
+        <div class="relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Specific Latent Heat</h1>
+            <p class="text-xl opacity-90 mb-6">Mastering phase changes and internal energy.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h2 class="text-2xl font-bold mb-3 border-b border-blue-400 pb-2">Learning Objectives</h2>
+                    <ul class="list-disc list-inside space-y-2 opacity-95">
+                        <li>Describe specific latent heat and its role in state changes.</li>
+                        <li>Distinguish between specific heat capacity and specific latent heat.</li>
+                        <li>Calculate specific latent heat using L = ΔE / m.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-3 border-b border-blue-400 pb-2">Keywords</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-800 px-3 py-1 rounded-full text-sm">Bond</span>
+                        <span class="bg-blue-800 px-3 py-1 rounded-full text-sm">Potential Energy</span>
+                        <span class="bg-blue-800 px-3 py-1 rounded-full text-sm">Melting</span>
+                        <span class="bg-blue-800 px-3 py-1 rounded-full text-sm">Vaporisation</span>
+                        <span class="bg-blue-800 px-3 py-1 rounded-full text-sm">Sublimation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <svg class="absolute right-[-50px] bottom-[-50px] opacity-10 w-64 h-64" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FFFFFF" d="M44.7,-76.4C58.1,-69.2,69.2,-58.1,77.4,-44.7C85.5,-31.3,90.7,-15.7,90.4,-0.2C90,15.3,84.1,30.6,75.4,44.4C66.8,58.2,55.3,70.5,41.4,78.2C27.5,85.9,11.2,89,-4.3,96.5C-19.8,103.9,-34.5,115.6,-47.1,114.7C-59.7,113.8,-70.2,100.3,-78.6,86.4C-87,72.5,-93.3,58.1,-96.2,43.2C-99,28.3,-98.5,12.9,-95.1,-1.9C-91.8,-16.8,-85.7,-31.1,-77.1,-44.3C-68.4,-57.5,-57.3,-69.6,-43.8,-76.7C-30.3,-83.8,-15.2,-85.9,0.3,-86.4C15.8,-86.9,31.3,-83.7,44.7,-76.4Z" transform="translate(100 100)" />
+        </svg>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-12">
+
+        <!-- Theory Section -->
+        <section class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="glass-card p-6">
+                <h2 class="text-3xl font-bold text-blue-700 mb-4">What is Specific Latent Heat?</h2>
+                <p class="mb-4 leading-relaxed">
+                    When a substance is changing state, the heat energy is used to <strong>break or make bonds</strong>. 
+                    Unlike heating a single state, the <strong>kinetic energy</strong> stays the same during the transition, which is why the <strong>temperature remains constant</strong>.
+                </p>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-800 text-sm uppercase tracking-wide">Definition: Specific Latent Heat</h4>
+                        <p class="text-sm italic text-gray-700 mt-1">
+                            The amount of energy needed to change the state of 1kg of a substance at constant temperature.
+                        </p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400">
+                        <h4 class="font-bold text-blue-800 text-sm uppercase tracking-wide">Definition: Specific Latent Heat of Fusion</h4>
+                        <p class="text-sm italic text-gray-700 mt-1">
+                            The amount of thermal energy needed to change the state of 1kg of a solid to liquid (or liquid to solid) at constant temperature.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-100 p-4 rounded-lg border-l-4 border-gray-500 mb-4">
+                    <p class="font-mono text-lg text-center">
+                        Specific Latent Heat (L) = Energy Change (ΔE) / Mass (m)
+                    </p>
+                    <p class="text-center font-bold mt-2 text-xl">L = ΔE / m</p>
+                    <p class="text-sm text-center mt-1 text-gray-600">Unit: J/g or J/kg</p>
+                </div>
+                <ul class="space-y-2 text-sm">
+                    <li><strong>Latent Heat of Fusion:</strong> Solid ↔ Liquid.</li>
+                    <li><strong>Latent Heat of Vaporisation:</strong> Liquid ↔ Gas.</li>
+                </ul>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="relative w-full h-48 bg-blue-100 rounded-xl overflow-hidden shadow-inner flex items-center justify-center" id="particle-box">
+                    <div id="ice-particles" class="grid grid-cols-5 gap-2"></div>
+                    <div class="absolute bottom-2 left-2 text-xs font-bold text-blue-800 bg-white/50 px-2 py-1 rounded">PARTICLE MODEL: TRANSITION</div>
+                </div>
+                <div class="mt-4 grid grid-cols-3 gap-4 w-full text-center text-xs font-bold">
+                    <div class="p-2 bg-white rounded shadow">SOLID<br>(Low PE)</div>
+                    <div class="p-2 bg-white rounded shadow text-blue-600">MELTING<br>(PE Increasing)</div>
+                    <div class="p-2 bg-white rounded shadow">LIQUID<br>(Higher PE)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heating Curve Interactive -->
+        <section class="glass-card p-8">
+            <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">Interactive Heating Curve</h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="flex justify-center">
+                    <svg viewBox="0 0 500 400" class="heating-curve-svg">
+                        <line x1="50" y1="350" x2="450" y2="350" stroke="#333" stroke-width="2" />
+                        <line x1="50" y1="350" x2="50" y2="50" stroke="#333" stroke-width="2" />
+                        <text x="250" y="385" text-anchor="middle" class="text-sm">Time / Energy Input</text>
+                        <text x="20" y="200" transform="rotate(-90 20,200)" text-anchor="middle" class="text-sm">Temp (°C)</text>
+                        <polyline points="50,330 120,260 220,260 300,100 420,100 450,40" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="85" cy="295" r="8" fill="#3b82f6" class="point-label" onclick="showCurveData('solid')" />
+                        <text x="75" y="320" class="text-[10px] font-bold">SOLID</text>
+                        <circle cx="170" cy="260" r="8" fill="#ef4444" class="point-label" onclick="showCurveData('melting')" />
+                        <text x="150" y="250" class="text-[10px] font-bold">MELTING PT</text>
+                        <circle cx="260" cy="180" r="8" fill="#3b82f6" class="point-label" onclick="showCurveData('liquid')" />
+                        <text x="275" y="185" class="text-[10px] font-bold">LIQUID</text>
+                        <circle cx="360" cy="100" r="8" fill="#ef4444" class="point-label" onclick="showCurveData('boiling')" />
+                        <text x="340" y="90" class="text-[10px] font-bold">BOILING PT</text>
+                    </svg>
+                </div>
+                <div id="curve-info" class="bg-white p-6 rounded-xl border-2 border-dashed border-blue-200 flex items-center justify-center text-center">
+                    <div>
+                        <p class="text-blue-500 font-bold mb-2">Click a blue or red point on the graph</p>
+                        <p class="text-gray-500">Discover what happens to Kinetic Energy (KE) and Potential Energy (PE) at each stage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculating Specific Latent Heat Section -->
+        <section class="glass-card p-8">
+            <h2 class="text-3xl font-bold text-blue-700 mb-6">Calculating Specific Latent Heat</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                        <h3 class="font-bold text-yellow-800">Worked Example</h3>
+                        <p class="text-sm italic">Calculate energy to melt 50g of ice. (L_fusion = 335,000 J/kg)</p>
+                        <p class="mt-2 text-sm">
+                            1. Convert 50g to kg → 0.05kg<br>
+                            2. ΔE = m × L = 0.05 × 335,000<br>
+                            3. Answer = <strong>16,750 J</strong>
+                        </p>
+                    </div>
+                    
+                    <div class="p-4 border rounded-lg bg-white shadow-sm">
+                        <p class="font-semibold mb-2">Q1: Energy to boil 110g of water? (L_vap = 2,260,000 J/kg)</p>
+                        <div class="flex gap-2">
+                            <input type="number" id="q1-input" class="answer-box flex-1 px-3 py-2 rounded" placeholder="Your answer in Joules">
+                            <button onclick="checkCalc('q1', 248600)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Check</button>
+                        </div>
+                        <p id="q1-feedback" class="text-xs mt-2 hidden"></p>
+                    </div>
+
+                    <div class="p-4 border rounded-lg bg-white shadow-sm">
+                        <p class="font-semibold mb-2">Q2: Energy to melt 150g of aluminium? (L_fus = 396,000 J/kg)</p>
+                        <div class="flex gap-2">
+                            <input type="number" id="q2-input" class="answer-box flex-1 px-3 py-2 rounded" placeholder="Your answer in Joules">
+                            <button onclick="checkCalc('q2', 59400)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Check</button>
+                        </div>
+                        <p id="q2-feedback" class="text-xs mt-2 hidden"></p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-gray-50 p-6 rounded-xl border">
+                        <h3 class="font-bold mb-4 text-center">Formula Triangle Tool</h3>
+                        <div class="flex justify-center mb-4">
+                            <svg width="150" height="130">
+                                <polygon points="75,10 140,120 10,120" fill="none" stroke="#333" stroke-width="2"/>
+                                <line x1="10" y1="70" x2="140" y2="70" stroke="#333" stroke-width="2"/>
+                                <line x1="75" y1="70" x2="75" y2="120" stroke="#333" stroke-width="2"/>
+                                <text x="75" y="55" text-anchor="middle" font-weight="bold" font-size="20">ΔE</text>
+                                <text x="42" y="105" text-anchor="middle" font-weight="bold" font-size="18">m</text>
+                                <text x="108" y="105" text-anchor="middle" font-weight="bold" font-size="18">L</text>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-gray-600 text-center italic">Cover the variable you want to find!</p>
+                    </div>
+                    
+                    <div class="p-4 border rounded-lg bg-white shadow-sm">
+                        <p class="font-semibold mb-2 text-blue-800">CHALLENGE: 100g water from 40°C until it boils completely.</p>
+                        <p class="text-[10px] text-gray-500 mb-2">Hint: Use mcΔθ for heating + mL for phase change.</p>
+                        <div class="flex gap-2">
+                            <input type="number" id="q3-input" class="answer-box flex-1 px-3 py-2 rounded" placeholder="Combined Energy (J)">
+                            <button onclick="checkCalc('q3', 251200)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Check</button>
+                        </div>
+                        <p id="q3-feedback" class="text-xs mt-1 hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applications Section -->
+        <section class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">Refrigeration</h3>
+                <p class="text-sm text-gray-600">Latent heat is absorbed by a refrigerant as it evaporates inside the fridge, pulling heat away from your food.</p>
+            </div>
+            <div class="glass-card p-6 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">Ironing</h3>
+                <p class="text-sm text-gray-600">Water in clothes absorbs the latent heat of vaporisation from the iron to turn into steam, smoothing the fabric.</p>
+            </div>
+            <div class="glass-card p-6 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">Cooking</h3>
+                <p class="text-sm text-gray-600">Boiling water transfers massive amounts of energy (latent heat) to food at a constant 100°C.</p>
+            </div>
+        </section>
+
+        <!-- Progress Check Section -->
+        <section class="glass-card p-8 border-l-8 border-blue-400">
+            <h2 class="text-3xl font-bold text-blue-700 mb-8">Progress Check</h2>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Graph for Slide 5 -->
+                <div class="flex flex-col items-center">
+                    <svg viewBox="0 0 600 400" class="heating-curve-svg bg-white rounded-lg p-4 border shadow-inner">
+                        <line x1="50" y1="350" x2="550" y2="350" stroke="#333" stroke-width="2" />
+                        <line x1="50" y1="350" x2="50" y2="50" stroke="#333" stroke-width="2" />
+                        <text x="300" y="390" text-anchor="middle" class="text-sm font-bold">Energy / kJ</text>
+                        <text x="15" y="200" transform="rotate(-90 15,200)" text-anchor="middle" class="text-sm font-bold">Temperature / °C</text>
+                        
+                        <polyline points="50,330 150,280 250,280 350,120 450,120 500,40" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" />
+                        
+                        <circle cx="50" cy="330" r="6" fill="#ef4444" /> <text x="45" y="320" font-weight="bold">A</text>
+                        <circle cx="150" cy="280" r="6" fill="#ef4444" /> <text x="145" y="270" font-weight="bold">B</text>
+                        <circle cx="250" cy="280" r="6" fill="#ef4444" /> <text x="245" y="270" font-weight="bold">C</text>
+                        <circle cx="350" cy="120" r="6" fill="#ef4444" /> <text x="345" y="110" font-weight="bold">D</text>
+                        <circle cx="450" cy="120" r="6" fill="#ef4444" /> <text x="445" y="110" font-weight="bold">E</text>
+                        <circle cx="500" cy="40" r="6" fill="#ef4444" /> <text x="495" y="30" font-weight="bold">F</text>
+                    </svg>
+                    <p class="text-xs text-gray-500 mt-2 font-italic">Figure: Heating curve of ice showing phase changes.</p>
+                </div>
+
+                <!-- Analysis Questions -->
+                <div class="space-y-6">
+                    <p class="font-bold">1. Select the correct energy behavior for each transition:</p>
+                    <div class="space-y-4">
+                        <div class="p-4 border rounded bg-white">
+                            <label class="block text-sm font-bold mb-2">Transition A → B (Ice heating):</label>
+                            <select id="trans-ab" class="answer-box w-full p-2 rounded" onchange="markDropdown('trans-ab', 'ke')">
+                                <option value="">Select description...</option>
+                                <option value="ke">KE increases, PE constant, Temp increases</option>
+                                <option value="pe">PE increases, KE constant, Temp constant</option>
+                            </select>
+                        </div>
+                        <div class="p-4 border rounded bg-white">
+                            <label class="block text-sm font-bold mb-2">Transition B → C (Melting):</label>
+                            <select id="trans-bc" class="answer-box w-full p-2 rounded" onchange="markDropdown('trans-bc', 'pe')">
+                                <option value="">Select description...</option>
+                                <option value="ke">KE increases, PE constant, Temp increases</option>
+                                <option value="pe">PE increases, KE constant, Temp constant</option>
+                            </select>
+                        </div>
+                        <div class="p-4 border rounded bg-white">
+                            <label class="block text-sm font-bold mb-2">Transition D → E (Boiling):</label>
+                            <select id="trans-de" class="answer-box w-full p-2 rounded" onchange="markDropdown('trans-de', 'pe')">
+                                <option value="">Select description...</option>
+                                <option value="ke">KE increases, PE constant, Temp increases</option>
+                                <option value="pe">PE increases, KE constant, Temp constant</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-4 border rounded bg-blue-50">
+                        <p class="font-semibold mb-2">2. If 20g of ice required 6.7 kJ to melt, calculate the Specific Latent Heat of ice:</p>
+                        <div class="flex gap-2">
+                            <input type="number" id="q-ice-20g" class="answer-box flex-1 px-3 py-2 rounded" placeholder="Answer in J/kg">
+                            <button onclick="checkCalc('q-ice-20g', 335000)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Check</button>
+                        </div>
+                        <p id="q-ice-20g-feedback" class="text-xs mt-2 hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 text-center text-gray-500 text-sm pb-8">
+        &copy; 2024 Stematrix.co.uk - Physics Learning Module
+    </footer>
+
+    <script>
+        const particleBox = document.getElementById('ice-particles');
+        for (let i = 0; i < 20; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'w-3 h-3 bg-blue-400 rounded-full animate-pulse';
+            dot.style.animationDelay = (Math.random() * 2) + 's';
+            particleBox.appendChild(dot);
+        }
+
+        function showCurveData(stage) {
+            const infoBox = document.getElementById('curve-info');
+            let content = '';
+            switch(stage) {
+                case 'solid':
+                    content = `<div><h3 class="text-xl font-bold text-blue-700">Solid State</h3><p class="text-sm mt-2"><strong>KE:</strong> Increasing (Temp rises)<br><strong>PE:</strong> Constant<br><strong>IE:</strong> Increasing</p></div>`;
+                    break;
+                case 'melting':
+                    content = `<div><h3 class="text-xl font-bold text-red-600">Phase Change: Melting</h3><p class="text-sm mt-2"><strong>KE:</strong> Constant (Temp stays at 0°C)<br><strong>PE:</strong> Increasing (Bonds weaken)<br><strong>IE:</strong> Increasing</p></div>`;
+                    break;
+                case 'liquid':
+                    content = `<div><h3 class="text-xl font-bold text-blue-700">Liquid State</h3><p class="text-sm mt-2"><strong>KE:</strong> Increasing (Temp rises)<br><strong>PE:</strong> Constant<br><strong>IE:</strong> Increasing</p></div>`;
+                    break;
+                case 'boiling':
+                    content = `<div><h3 class="text-xl font-bold text-red-600">Phase Change: Boiling</h3><p class="text-sm mt-2"><strong>KE:</strong> Constant (Temp stays at 100°C)<br><strong>PE:</strong> Increasing (Bonds break)<br><strong>IE:</strong> Increasing</p></div>`;
+                    break;
+            }
+            infoBox.innerHTML = content;
+            infoBox.classList.remove('bg-white');
+            infoBox.classList.add('bg-blue-50');
+        }
+
+        function checkCalc(id, correctAnswer) {
+            const input = document.getElementById(id + '-input') || document.getElementById(id);
+            const feedback = document.getElementById(id + '-feedback');
+            const val = parseFloat(input.value);
+            feedback.classList.remove('hidden');
+            if (val === correctAnswer) {
+                input.className = 'answer-box flex-1 px-3 py-2 rounded correct';
+                feedback.innerHTML = "✓ Correct! Well done.";
+                feedback.className = "text-xs mt-2 text-green-600 font-bold";
+            } else {
+                input.className = 'answer-box flex-1 px-3 py-2 rounded incorrect';
+                feedback.innerHTML = "✗ Not quite. Check your calculation or conversions.";
+                feedback.className = "text-xs mt-2 text-red-600 font-bold";
+            }
+        }
+
+        function markDropdown(id, correctVal) {
+            const el = document.getElementById(id);
+            if (el.value === correctVal) {
+                el.classList.add('correct');
+                el.classList.remove('incorrect');
+            } else if (el.value !== "") {
+                el.classList.add('incorrect');
+                el.classList.remove('correct');
+            } else {
+                el.classList.remove('correct', 'incorrect');
+            }
+        }
+    </script>
+</body>
+</html>
